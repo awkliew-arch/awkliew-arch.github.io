@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Uses Button</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0f172a;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    #useButton {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px rgba(59,130,246,0.4);
+      min-width: 180px;
+    }
+
+    #useButton:active {
+      transform: scale(0.98);
+    }
+
+    #useButton:disabled {
+      background: #475569;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    #message {
+      color: #cbd5e1;
+      margin-top: 18px;
+      font-size: 15px;
+    }
+
+    /* popup */
+    .popup {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      color: black;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s ease;
+    }
+
+    .popup.show {
+      opacity: 1;
+      top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="popup" id="popup">Redeemed successfully! 🎉</div>
+
+  <div class="card">
+    <h2>Free Dog Walk</h2>
+
+    <button id="useButton">Redeem</button>
+
+    <p id="message"></p>
+  </div>
+
+<script>
+  const button = document.getElementById("useButton");
+  const message = document.getElementById("message");
+  const popup = document.getElementById("popup");
+
+  // load saved value or start at 10
+  let usesLeft = localStorage.getItem("usesLeft");
+
+  if (usesLeft === null) {
+    usesLeft = 10;
+  } else {
+    usesLeft = parseInt(usesLeft);
+  }
+
+  function updateUI() {
+    message.textContent = "You have " + usesLeft + " uses left";
+
+    if (usesLeft <= 0) {
+      button.disabled = true;
+      button.textContent = "No Uses Left";
+      message.textContent = "All uses redeemed";
+    }
+  }
+
+  function showPopup() {
+    popup.classList.add("show");
+
+    setTimeout(() => {
+      popup.classList.remove("show");
+    }, 1500);
+  }
+
+  updateUI();
+
+  button.addEventListener("click", function () {
+
+    if (usesLeft <= 0) return;
+
+    button.disabled = true;
+    button.textContent = "Loading...";
+
+    setTimeout(() => {
+
+      usesLeft--;
+
+      // save to browser storage
+      localStorage.setItem("usesLeft", usesLeft);
+
+      updateUI();
+      showPopup();
+
+      if (usesLeft > 0) {
+        button.disabled = false;
+        button.textContent = "Redeem";
+      }
+
+    }, 1000);
+
+  });
+</script>
+
+</body>
+</html>
